@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import { md } from '../../lib/md';
+
+export async function getStaticPaths() {
+  const seiten = await getCollection('infoseiten');
+  return seiten.map(s => ({ params: { slug: s.id.replace(/\.md$/, '') }, props: { seite: s } }));
+}
+const { seite } = Astro.props;
+---
+
+<Layout title={seite.data.title} description={seite.data.description}>
+  <div class="bg-orange-lighter border-b border-grey-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-grey-dark">{seite.data.title}</h1>
+      {seite.data.description && <p class="text-grey-mid mt-2 max-w-2xl">{seite.data.description}</p>}
+    </div>
+  </div>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <div class="prose prose-sm max-w-none text-grey-mid leading-relaxed" set:html={md(seite.body)} />
+  </div>
+</Layout>

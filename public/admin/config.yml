@@ -216,6 +216,40 @@ collections:
       - { label: "Untertitel auf der Themenseite", name: "untertitel", widget: "string" }
       - { label: "Bild (Format 20:11, z. B. 1536×845)", name: "bild", widget: "image", hint: "Neues Bild hochladen oder das bestehende behalten." }
       - { label: "Einleitung", name: "body", widget: "markdown", buttons: ["bold", "italic", "link"], editor_components: [], hint: "Erster Absatz auf der Themenseite." }
+      - { label: "Termine: Überschrift", name: "terminTitel", widget: "string", required: false, hint: "z. B. «Termine 2026/2027». Leer lassen = kein Terminblock (nur Schlittschuhverleih und Raus Laus haben einen)." }
+      - label: "Termine: Kästchen"
+        name: "terminKarten"
+        widget: "list"
+        required: false
+        summary: "{{fields.label}}"
+        fields:
+          - { label: "Kleiner Titel (optional)", name: "label", widget: "string", required: false, hint: "z. B. «Ausgabe» oder «Rücknahme»." }
+          - label: "Einträge"
+            name: "eintraege"
+            widget: "list"
+            summary: "{{fields.titel}}"
+            fields:
+              - { label: "Standort / Titel", name: "titel", widget: "string" }
+              - { label: "Daten (eine Zeile pro Datum)", name: "zeilen", widget: "text" }
+      - { label: "Termine: Hinweis darunter", name: "terminHinweis", widget: "string", required: false }
+
+  # ─── Freie Seiten ─────────────────────────────────────────────────────────
+  - name: "infoseiten"
+    label: "Freie Seiten"
+    label_singular: "Seite"
+    description: "Zusätzliche Textseiten wie Impressum oder Datenschutz. Sie sind unter /info/<Dateiname> erreichbar (der Dateiname entsteht aus dem Titel)."
+    folder: "src/content/infoseiten"
+    summary: "{{title}}"
+    sortable_fields: ["reihenfolge", "title"]
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    fields:
+      - { label: "Titel", name: "title", widget: "string" }
+      - { label: "Kurzbeschreibung (optional)", name: "description", widget: "string", required: false, hint: "Steht unter dem Titel und dient als Beschreibung für Suchmaschinen." }
+      - { label: "Link im Fussbereich der Website", name: "imFooter", widget: "boolean", default: false }
+      - { label: "Reihenfolge im Fussbereich", name: "reihenfolge", widget: "number", value_type: "int", min: 1, default: 10 }
+      - { label: "Text", name: "body", widget: "markdown", buttons: ["bold", "italic", "link", "heading-two", "heading-three", "bulleted-list", "numbered-list", "quote"], editor_components: [] }
 
   # ─── Kontakt & Einstellungen ──────────────────────────────────────────────
   - name: "einstellungen"

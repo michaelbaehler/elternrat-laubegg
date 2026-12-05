@@ -1,0 +1,25 @@
+---
+// Terminblock einer Themenseite (Daten aus src/content/themen/<slug>.md). Ohne «terminTitel» erscheint nichts.
+import { getThema } from '../lib/themen';
+interface Props { slug: string }
+const d = (await getThema(Astro.props.slug)).data;
+---
+{d.terminTitel && (
+  <section>
+    <h2 class="text-xl font-bold text-grey-dark mb-4">{d.terminTitel}</h2>
+    <div class="grid sm:grid-cols-2 gap-4">
+      {d.terminKarten.map(k => (
+        <div class="card">
+          {k.label && <p class="text-xs font-semibold uppercase tracking-wider text-orange-dark mb-2">{k.label}</p>}
+          {k.eintraege.map((e, i) => (
+            <>
+              <p class:list={['font-semibold text-grey-dark', i > 0 && 'mt-3']}>{e.titel}</p>
+              <p class="text-sm text-grey-mid" set:html={e.zeilen.split('\n').filter(Boolean).join('<br/>')} />
+            </>
+          ))}
+        </div>
+      ))}
+    </div>
+    {d.terminHinweis && <p class="text-sm text-grey-muted mt-3">{d.terminHinweis}</p>}
+  </section>
+)}

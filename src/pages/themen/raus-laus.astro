@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import ThemaKopf from '../../components/ThemaKopf.astro';
 import ThemaIntro from '../../components/ThemaIntro.astro';
+import ThemaTermine from '../../components/ThemaTermine.astro';
 import { getCollection } from 'astro:content';
 import { heute, istAktuell } from '../../lib/termine';
 
@@ -10,10 +11,6 @@ const helfer = await getCollection('helfereinsaetze', e =>
   e.data.active && e.data.thema === 'Raus Laus' && istAktuell(e.data, today)
 );
 
-const termine = [
-  { standorte: 'Laubegg, Laubeggstrasse, Wyssloch', daten: ['19.08.2026', '14.10.2026', '21.04.2027'] },
-  { standorte: 'Sonnenhof, Schöngrün, Merzenacker', daten: ['26.08.2026', '21.10.2026', '28.04.2027'] },
-];
 ---
 
 <Layout title="Raus Laus" description="Läusekontrolle nach den Ferien – vom Elternrat Laubegg zusammen mit dem Gesundheitsdienst.">
@@ -33,19 +30,7 @@ const termine = [
           <p class="text-sm text-grey-mid mt-1">Wascht die Haare eurer Kinder am Tag vor der Kontrolle mit normalem Shampoo und kämmt sie wenn möglich gut durch. Vielen Dank!</p>
         </section>
 
-        <section>
-          <h2 class="text-xl font-bold text-grey-dark mb-4">Termine 2026/2027</h2>
-          <div class="grid sm:grid-cols-2 gap-4">
-            {termine.map(t => (
-              <div class="card">
-                <p class="font-semibold text-grey-dark">{t.standorte}</p>
-                <ul class="mt-2 text-sm text-grey-mid space-y-1">
-                  {t.daten.map(d => <li>{d}</li>)}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
+        <ThemaTermine slug="raus-laus" />
 
         <section>
           <h2 class="text-xl font-bold text-grey-dark mb-4">So läuft die Kontrolle ab</h2>

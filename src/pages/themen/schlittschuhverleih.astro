@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import ThemaKopf from '../../components/ThemaKopf.astro';
 import ThemaIntro from '../../components/ThemaIntro.astro';
+import ThemaTermine from '../../components/ThemaTermine.astro';
 import { getCollection } from 'astro:content';
 import { heute, istAktuell } from '../../lib/termine';
 import { KONTAKT_EMAIL } from '../../site.config';
@@ -36,26 +37,7 @@ const faq = [
           </p>
         </section>
 
-        <section>
-          <h2 class="text-xl font-bold text-grey-dark mb-4">Termine 2026/2027</h2>
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div class="card">
-              <p class="text-xs font-semibold uppercase tracking-wider text-orange-dark mb-2">Ausgabe</p>
-              <p class="font-semibold text-grey-dark">Laubegg</p>
-              <p class="text-sm text-grey-mid">Do, 22. Oktober 2026, Vormittag und Nachmittag<br/>Fr, 23. Oktober 2026, Vormittag und über Mittag</p>
-              <p class="font-semibold text-grey-dark mt-3">Sonnenhof</p>
-              <p class="text-sm text-grey-mid">Fr, 23. Oktober 2026, Vormittag</p>
-            </div>
-            <div class="card">
-              <p class="text-xs font-semibold uppercase tracking-wider text-orange-dark mb-2">Rücknahme (voraussichtlich)</p>
-              <p class="font-semibold text-grey-dark">Laubegg</p>
-              <p class="text-sm text-grey-mid">Do, 25. März 2027<br/>Fr, 26. März 2027</p>
-              <p class="font-semibold text-grey-dark mt-3">Sonnenhof</p>
-              <p class="text-sm text-grey-mid">Fr, 26. März 2027</p>
-            </div>
-          </div>
-          <p class="text-sm text-grey-muted mt-3">Die genauen Zeiten pro Klasse erfahrt ihr über Klapp und von den Lehrpersonen.</p>
-        </section>
+        <ThemaTermine slug="schlittschuhverleih" />
 
         <section>
           <h2 class="text-xl font-bold text-grey-dark mb-4">So läuft's</h2>

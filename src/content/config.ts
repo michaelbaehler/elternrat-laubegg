@@ -106,10 +106,28 @@ const themen = defineCollection({
     badge:       optText,      // z. B. «Oktober bis März»
     untertitel:  z.string(),   // unter dem Titel auf der Themenseite
     bild:        z.string(),   // 20:11
+    terminTitel:   optText,    // z. B. «Termine 2026/2027»; leer = kein Terminblock
+    terminHinweis: optText,
+    terminKarten: z.array(z.object({
+      label: optText,          // z. B. «Ausgabe»
+      eintraege: z.array(z.object({ titel: z.string(), zeilen: z.string() })).default([]),
+    })).default([]),
+  }),
+});
+
+// Freie Seiten (z. B. Impressum, Datenschutz): Text unter dem Frontmatter, URL /info/<dateiname>.
+const infoseiten = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title:       z.string(),
+    description: optText,
+    imFooter:    z.boolean().default(false),   // Link im Fussbereich
+    reihenfolge: z.number().default(99),
   }),
 });
 
 export const collections = {
+  infoseiten,
   seiten,
   themen,
   helfereinsaetze,

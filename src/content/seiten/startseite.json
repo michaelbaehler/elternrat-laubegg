@@ -1,0 +1,17 @@
+{
+  "heroEyebrow": "Elternrat Laubegg · Bern",
+  "heroTitel": "Für eine konstruktive Zusammenarbeit zwischen Eltern und Schule.",
+  "heroText": "Wir unterstützen Schulleitung und Lehrerschaft bei der Weiterentwicklung der Schulhauskultur und bringen uns via Kreiselternrat und in der Schulkommission ein.",
+  "themenTitel": "Unsere Themen",
+  "themenUntertitel": "Hier sind wir aktiv – und du kannst überall mitmachen.",
+  "mitmachenTitel": "So kannst du mitmachen",
+  "mitmachenUntertitel": "Ob eine Stunde oder ein ganzes Schuljahr – jede Unterstützung zählt.",
+  "mitmachen": [
+    { "titel": "Mithelfen", "text": "Beim Adventsznüni, beim Schlittschuhverleih oder bei Raus Laus – melde dich für einen Einsatz.", "href": "/helfereinsaetze", "link": "Zu den Helfereinsätzen" },
+    { "titel": "Dazulernen", "text": "Besuche unsere Anlässe zur Elternbildung – zu Themen, die Familien bewegen.", "href": "/themen/elternbildung", "link": "Zur Elternbildung" },
+    { "titel": "Anpacken", "text": "Arbeite in einer Themengruppe mit. Dafür musst du nicht im Elternrat sein.", "href": "/themen", "link": "Zu den Themengruppen" },
+    { "titel": "Deine Klasse vertreten", "text": "Werde Elternratsvertreter:in deiner Klasse und rede an den vier Sitzungen im Jahr mit.", "href": "/ueber-uns", "link": "Was dazugehört" }
+  ],
+  "sitzungenTitel": "Vier Abende im Jahr",
+  "sitzungenText": "An den Sitzungen in der Aula Laubegg treffen sich die Elternratsvertreter:innen aller Klassen. Sie bringen die Anliegen ihrer Klassen ein, tauschen sich mit der Schulleitung aus und planen die Projekte des Elternrats. Die Protokolle findest du online."
+}

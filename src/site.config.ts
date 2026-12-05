@@ -18,4 +18,7 @@ export const TERMINE_SHEET_CSV_URL = '';
 export const KALENDER_ID = '6c88d0cdbb8d677a36b5c23784fad6db165eb0b54b72788fe50c64e4add2d056@group.calendar.google.com';
 export const TERMINE_ICAL_URL = `https://calendar.google.com/calendar/ical/${encodeURIComponent(KALENDER_ID)}/public/basic.ics`;
 
-export const KONTAKT_EMAIL = 'elternratlaubegg@gmx.ch';
+// Kontaktdaten stehen in src/data/kontakt.json und sind im CMS unter «Kontakt & Einstellungen» bearbeitbar.
+import kontaktDaten from './data/kontakt.json';
+export const KONTAKT = kontaktDaten;
+export const KONTAKT_EMAIL = kontaktDaten.email;

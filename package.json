@@ -9,9 +9,10 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^4.16.0",
     "@astrojs/tailwind": "^5.1.4",
-    "tailwindcss": "^3.4.14",
-    "@tailwindcss/typography": "^0.5.15"
+    "@tailwindcss/typography": "^0.5.15",
+    "astro": "^4.16.0",
+    "marked": "^12.0.2",
+    "tailwindcss": "^3.4.14"
   }
 }

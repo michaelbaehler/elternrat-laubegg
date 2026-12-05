@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ThemaKopf from '../../components/ThemaKopf.astro';
+import ThemaIntro from '../../components/ThemaIntro.astro';
 import { getCollection } from 'astro:content';
 import { heute, istAktuell } from '../../lib/termine';
 
@@ -17,21 +18,14 @@ const termine = [
 
 <Layout title="Raus Laus" description="Läusekontrolle nach den Ferien – vom Elternrat Laubegg zusammen mit dem Gesundheitsdienst.">
 
-  <ThemaKopf
-    titel="Raus Laus"
-    untertitel="Läusekontrolle nach den Ferien – kurz, diskret und gemeinsam mit dem Gesundheitsdienst."
-    img="/images/themen/raus-laus.webp"
-  />
+  <ThemaKopf slug="raus-laus" />
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
     <div class="grid lg:grid-cols-3 gap-12">
       <div class="lg:col-span-2 space-y-10">
 
         <section class="prose prose-sm max-w-none text-grey-mid">
-          <p class="text-base text-grey-dark">
-            Nach den Ferien kontrolliert das Raus-Laus-Team zusammen mit dem Gesundheitsdienst alle Kinder
-            vom Kindergarten bis zur 6. Klasse auf Läuse. Seit es die Kontrollen gibt, ist die Zahl der Fälle stark gesunken.
-          </p>
+          <ThemaIntro slug="raus-laus" />
         </section>
 
         <section class="card bg-orange-lighter border-orange/30">

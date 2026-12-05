@@ -1,7 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { THEMEN } from '../../lib/themen';
+import { getThemen } from '../../lib/themen';
+import { getSeite } from '../../lib/seiten';
 import { KONTAKT_EMAIL } from '../../site.config';
+const THEMEN = await getThemen();
+const seite = await getSeite('themen');
 ---
 
 <Layout title="Themen" description="Die Themengruppen des Elternrats Laubegg – offen für alle Eltern.">
@@ -10,10 +13,7 @@ import { KONTAKT_EMAIL } from '../../site.config';
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
       <span class="badge-orange mb-3 inline-block">Themengruppen</span>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-grey-dark">Was wir anpacken</h1>
-      <p class="text-grey-mid mt-2 max-w-2xl">
-        In unseren Themengruppen setzen wir Projekte für die ganze Schule um.
-        Mitmachen kann jede und jeder – du musst dafür nicht im Elternrat sein.
-      </p>
+      <p class="text-grey-mid mt-2 max-w-2xl">{seite.intro}</p>
     </div>
   </div>
 
@@ -27,7 +27,7 @@ import { KONTAKT_EMAIL } from '../../site.config';
           <div class="p-5 flex flex-col flex-1">
             <div class="flex items-start justify-between gap-2 mb-2">
               <h2 class="font-bold text-lg text-grey-dark group-hover:text-orange-dark transition-colors leading-tight">{t.name}</h2>
-              <span class="badge bg-grey-light text-grey-muted whitespace-nowrap flex-shrink-0 mt-0.5">{t.badge}</span>
+              {t.badge && <span class="badge bg-grey-light text-grey-muted whitespace-nowrap flex-shrink-0 mt-0.5">{t.badge}</span>}
             </div>
             <p class="text-sm text-grey-mid leading-relaxed flex-1">{t.kurz}</p>
             <span class="mt-4 flex items-center gap-1 text-sm font-semibold text-orange-dark">
@@ -41,10 +41,8 @@ import { KONTAKT_EMAIL } from '../../site.config';
       ))}
 
       <div class="rounded-2xl border-2 border-dashed border-grey-border p-6 flex flex-col justify-center">
-        <h2 class="font-bold text-lg text-grey-dark">Dir brennt etwas unter den Nägeln?</h2>
-        <p class="text-sm text-grey-mid mt-2">
-          Anliegen, Ideen oder ein Thema, das wir abklären sollen? Melde dich direkt bei uns oder über die Elternratsvertretung deiner Klasse.
-        </p>
+        <h2 class="font-bold text-lg text-grey-dark">{seite.anliegenTitel}</h2>
+        <p class="text-sm text-grey-mid mt-2">{seite.anliegenText}</p>
         <a href={`mailto:${KONTAKT_EMAIL}`} class="btn-primary mt-4 self-start text-sm">Schreib uns</a>
       </div>
     </div>

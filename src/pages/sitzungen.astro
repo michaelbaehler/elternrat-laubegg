@@ -3,8 +3,10 @@ import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import { datumKurz, tag, monat } from '../lib/datum';
 import { heute } from '../lib/termine';
+import { getSeite } from '../lib/seiten';
 
 const today = heute();
+const seite = await getSeite('sitzungen');
 const alle = await getCollection('sitzungen');
 alle.sort((a, b) => b.data.date.localeCompare(a.data.date));
 
@@ -25,11 +27,7 @@ const gibtPasswort = alle.some(s => s.data.passwort && s.data.protokollUrl);
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
       <span class="badge-orange mb-3 inline-block">Sitzungen und Protokolle</span>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-grey-dark">Sitzungen</h1>
-      <p class="text-grey-mid mt-2 max-w-2xl">
-        Viermal im Schuljahr treffen sich die Elternratsvertreter:innen aller Klassen – jeweils am Montag um 19:30 Uhr in der Aula des Schulhauses Laubegg.
-        Sie bringen Anliegen aus den Klassen ein, tauschen sich mit der Schulleitung aus und planen die Aktivitäten des Elternrats.
-        Du möchtest auch dabei sein? Dann werde Elternratsvertreter:in deiner Klasse.
-      </p>
+      <p class="text-grey-mid mt-2 max-w-2xl">{seite.intro}</p>
     </div>
   </div>
 
@@ -41,7 +39,7 @@ const gibtPasswort = alle.some(s => s.data.passwort && s.data.protokollUrl);
       </svg>
       <p class="text-sm text-grey-mid">
         <span class="font-semibold text-grey-dark">Einige Protokolle sind mit einem Passwort geschützt</span> (🔒), weil sie Namen und Details aus den Klassen enthalten.
-        Das Passwort steht jeweils in der E-Mail, mit der wir das Protokoll verschicken.
+        {seite.passwortHinweis}
       </p>
     </div>}
 

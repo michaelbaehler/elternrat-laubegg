@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ThemaKopf from '../../components/ThemaKopf.astro';
+import ThemaIntro from '../../components/ThemaIntro.astro';
 import { getCollection } from 'astro:content';
 import { heute, istAktuell } from '../../lib/termine';
 import { KONTAKT_EMAIL } from '../../site.config';
@@ -21,21 +22,14 @@ const faq = [
 
 <Layout title="Schlittschuhverleih" description="Schlittschuhe für die ganze Wintersaison für Fr. 20.– – für alle Kinder der Schule Laubegg ab der 1. Klasse.">
 
-  <ThemaKopf
-    titel="Schlittschuhverleih"
-    untertitel="Ein Paar Schlittschuhe für die ganze Wintersaison – für Fr. 20.–, ab der 1. Klasse."
-    img="/images/themen/schlittschuhverleih.webp"
-  />
+  <ThemaKopf slug="schlittschuhverleih" />
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
     <div class="grid lg:grid-cols-3 gap-12">
       <div class="lg:col-span-2 space-y-12">
 
         <section class="prose prose-sm max-w-none text-grey-mid">
-          <p class="text-base text-grey-dark">
-            An den Standorten Laubegg und Sonnenhof können alle Schülerinnen und Schüler ab der 1. Klasse
-            für Fr. 20.– ein Paar Schlittschuhe für die ganze Wintersaison mieten.
-          </p>
+          <ThemaIntro slug="schlittschuhverleih" />
           <p>
             Wir unterstützen die Schule bei der Ausgabe und Rücknahme und lassen alle Schlittschuhe regelmässig schleifen.
             Der Erlös fliesst in besondere Anschaffungen, die der ganzen Schule Laubegg zugutekommen.

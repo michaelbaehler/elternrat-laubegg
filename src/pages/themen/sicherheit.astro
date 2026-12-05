@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ThemaKopf from '../../components/ThemaKopf.astro';
+import ThemaIntro from '../../components/ThemaIntro.astro';
 import { KONTAKT_EMAIL } from '../../site.config';
 
 const aktionen = [
@@ -25,18 +26,11 @@ const aktionen = [
 
 <Layout title="Sicherheit" description="Der Elternrat Laubegg setzt sich für sichere Schulwege ein.">
 
-  <ThemaKopf
-    titel="Sicherheit"
-    untertitel="Damit alle Kinder sicher zur Schule und wieder nach Hause kommen."
-    img="/images/themen/sicherheit.webp"
-  />
+  <ThemaKopf slug="sicherheit" />
 
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
     <div class="prose prose-sm max-w-none text-grey-mid mb-10">
-      <p class="text-base text-grey-dark">
-        Die Themengruppe Sicherheit setzt sich für sichere Schulwege im Quartier ein. Dafür arbeiten wir mit der Polizei,
-        den Lehrpersonen und der Stadt Bern zusammen. Weitere engagierte Eltern sind herzlich willkommen!
-      </p>
+      <ThemaIntro slug="sicherheit" />
     </div>
 
     <div class="grid sm:grid-cols-2 gap-5">

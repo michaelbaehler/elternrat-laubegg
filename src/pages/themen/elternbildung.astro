@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ThemaKopf from '../../components/ThemaKopf.astro';
+import ThemaIntro from '../../components/ThemaIntro.astro';
 import { KONTAKT_EMAIL } from '../../site.config';
 
 const rueckblick = [
@@ -21,19 +22,11 @@ const rueckblick = [
 
 <Layout title="Elternbildung" description="Infoabende, Workshops und Austausch für Eltern der Schule Laubegg.">
 
-  <ThemaKopf
-    titel="Elternbildung"
-    untertitel="Wissen teilen, Fragen stellen, voneinander lernen."
-    img="/images/themen/elternbildung.webp"
-  />
+  <ThemaKopf slug="elternbildung" />
 
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
     <div class="prose prose-sm max-w-none text-grey-mid mb-10">
-      <p class="text-base text-grey-dark">
-        Von Zeit zu Zeit organisieren wir einen Anlass für Eltern: einen Infoabend, ein Referat oder einen Workshop
-        zu Themen, die Familien mit Schulkindern beschäftigen. Oft arbeiten wir dafür mit Fachstellen wie
-        <a href="https://www.chindernetz.be/" target="_blank" rel="noopener">Chindernetz Bern</a> zusammen.
-      </p>
+      <ThemaIntro slug="elternbildung" />
     </div>
 
     <h2 class="text-xl font-bold text-grey-dark mb-4">Rückblick</h2>

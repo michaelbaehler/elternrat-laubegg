@@ -2,25 +2,23 @@
 // Startseite: grosses Foto, Themen, Termine, Helfereinsätze und Mitmachen.
 import TerminCard from './TerminCard.astro';
 import HelferCard from './HelferCard.astro';
-import { THEMEN } from '../lib/themen';
+import { getThemen } from '../lib/themen';
+import { getSeite } from '../lib/seiten';
 import { startseitenDaten } from '../lib/startseite';
 import { KONTAKT_EMAIL } from '../site.config';
 
 const { termine, einsaetze } = await startseitenDaten();
+const THEMEN = await getThemen();
+const seite = await getSeite('startseite');
 ---
 
 <section class="relative isolate overflow-hidden">
   <img src="/images/fotos/schulhaus-laubegg-hero.webp" alt="Schulhaus Laubegg" class="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_60%]" fetchpriority="high" />
   <div class="absolute inset-0 -z-10 bg-gradient-to-r from-grey-dark/85 via-grey-dark/60 to-grey-dark/20"></div>
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28 text-white">
-    <p class="text-sm font-semibold uppercase tracking-widest text-orange">Elternrat Laubegg · Bern</p>
-    <h1 class="mt-3 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight max-w-3xl">
-      Für eine konstruktive Zusammenarbeit zwischen Eltern und Schule.
-    </h1>
-    <p class="mt-5 text-lg text-white/85 max-w-2xl">
-      Wir unterstützen Schulleitung und Lehrerschaft bei der Weiterentwicklung der Schulhauskultur und bringen uns
-      via Kreiselternrat und in der Schulkommission ein.
-    </p>
+    <p class="text-sm font-semibold uppercase tracking-widest text-orange">{seite.heroEyebrow}</p>
+    <h1 class="mt-3 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight max-w-3xl">{seite.heroTitel}</h1>
+    <p class="mt-5 text-lg text-white/85 max-w-2xl">{seite.heroText}</p>
     <div class="mt-8 flex flex-wrap gap-3">
       <a href="/helfereinsaetze" class="btn-primary text-base">Mithelfen</a>
       <a href="/ueber-uns" class="inline-flex items-center gap-2 rounded-lg border border-white/40 px-5 py-2.5 font-semibold text-white hover:bg-white/10">Wer wir sind →</a>
@@ -29,8 +27,8 @@ const { termine, einsaetze } = await startseitenDaten();
 </section>
 
 <section class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-  <h2 class="section-title">Unsere Themen</h2>
-  <p class="section-subtitle">Hier sind wir aktiv – und du kannst überall mitmachen.</p>
+  <h2 class="section-title">{seite.themenTitel}</h2>
+  <p class="section-subtitle">{seite.themenUntertitel}</p>
   <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
     {THEMEN.map(t => (
       <a href={t.href} class="group rounded-2xl overflow-hidden border border-grey-border bg-white hover:border-orange hover:shadow-md transition-all">
@@ -73,15 +71,10 @@ const { termine, einsaetze } = await startseitenDaten();
 </div>
 
 <section class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-  <h2 class="section-title">So kannst du mitmachen</h2>
-  <p class="section-subtitle">Ob eine Stunde oder ein ganzes Schuljahr – jede Unterstützung zählt.</p>
+  <h2 class="section-title">{seite.mitmachenTitel}</h2>
+  <p class="section-subtitle">{seite.mitmachenUntertitel}</p>
   <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-    {[
-      { titel: 'Mithelfen', text: 'Beim Adventsznüni, beim Schlittschuhverleih oder bei Raus Laus – melde dich für einen Einsatz.', href: '/helfereinsaetze', link: 'Zu den Helfereinsätzen' },
-      { titel: 'Dazulernen', text: 'Besuche unsere Anlässe zur Elternbildung – zu Themen, die Familien bewegen.', href: '/themen/elternbildung', link: 'Zur Elternbildung' },
-      { titel: 'Anpacken', text: 'Arbeite in einer Themengruppe mit. Dafür musst du nicht im Elternrat sein.', href: '/themen', link: 'Zu den Themengruppen' },
-      { titel: 'Deine Klasse vertreten', text: 'Werde Elternratsvertreter:in deiner Klasse und rede an den vier Sitzungen im Jahr mit.', href: '/ueber-uns', link: 'Was dazugehört' },
-    ].map(m => (
+    {seite.mitmachen.map(m => (
       <a href={m.href} class="card flex flex-col group">
         <p class="font-bold text-lg text-grey-dark group-hover:text-orange-dark">{m.titel}</p>
         <p class="text-sm text-grey-mid mt-2 flex-1">{m.text}</p>
@@ -94,12 +87,8 @@ const { termine, einsaetze } = await startseitenDaten();
 <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-14 grid md:grid-cols-2 gap-8 items-center">
   <img src="/images/fotos/aula-laubegg.jpg" alt="Die Aula im Schulhaus Laubegg" class="rounded-2xl w-full aspect-[3/2] object-cover" loading="lazy" />
   <div>
-    <h2 class="section-title">Vier Abende im Jahr</h2>
-    <p class="text-grey-mid mt-2">
-      An den Sitzungen in der Aula Laubegg treffen sich die Elternratsvertreter:innen aller Klassen.
-      Sie bringen die Anliegen ihrer Klassen ein, tauschen sich mit der Schulleitung aus und planen die Projekte des Elternrats.
-      Die Protokolle findest du online.
-    </p>
+    <h2 class="section-title">{seite.sitzungenTitel}</h2>
+    <p class="text-grey-mid mt-2">{seite.sitzungenText}</p>
     <div class="mt-6 flex flex-wrap gap-3">
       <a href="/sitzungen" class="btn-secondary">Sitzungen und Protokolle</a>
       <a href={`mailto:${KONTAKT_EMAIL}`} class="btn-primary">Schreib uns</a>

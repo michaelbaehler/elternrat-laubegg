@@ -1,19 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { KONTAKT_EMAIL } from '../site.config';
+import { KONTAKT } from '../site.config';
+import { getSeite } from '../lib/seiten';
+import { md } from '../lib/md';
 
-const praesidium = [
-  { name: 'Jennifer Donath', rolle: 'Finanzen' },
-  { name: 'Michael Bähler', rolle: 'Kommunikation' },
-];
-
-const dokumente = [
-  { label: 'Präsentation des Elternrats an den Elternabenden 2025/2026', href: '/uploads/praesentation-elternabende-2025-26.pdf' },
-  { label: 'Aufgaben der Elternratsvertretung', href: '/uploads/aufgaben-elternratsvertretung.pdf' },
-  { label: 'Aufgaben des Präsidiums 2025/2026', href: '/uploads/aufgaben-praesidium-2025-26.pdf' },
-  { label: 'Organisation Schulstandort Laubegg', href: '/uploads/organisation-schulstandort-laubegg.pdf' },
-  { label: 'Der Elternrat Laubegg im Kreiselternrat Kirchenfeld-Schosshalde', href: '/uploads/einbettung-kreiselternrat.pdf' },
-];
+const seite = await getSeite('ueber-uns');
+const adresse = KONTAKT.adresse.split('\n').join('<br/>');
 ---
 
 <Layout title="Über uns" description="Wer wir sind, wie der Elternrat Laubegg organisiert ist und wie du mitmachen kannst.">
@@ -22,9 +14,7 @@ const dokumente = [
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
       <span class="badge-orange mb-3 inline-block">Über uns</span>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-grey-dark">Wir sind der Elternrat Laubegg</h1>
-      <p class="text-grey-mid mt-2 max-w-2xl">
-        Eltern für Eltern – und für eine Schule, in der sich alle wohlfühlen.
-      </p>
+      <p class="text-grey-mid mt-2 max-w-2xl">{seite.intro}</p>
     </div>
   </div>
 
@@ -35,25 +25,7 @@ const dokumente = [
 
         <section>
           <h2 class="text-xl font-bold text-grey-dark mb-4 pb-2 border-b border-grey-border">Was wir tun</h2>
-          <div class="prose prose-sm max-w-none text-grey-mid leading-relaxed">
-            <p>
-              Der Elternrat Laubegg (ERL) verbindet die Eltern der Schule Laubegg untereinander und mit der Schule.
-              Aus jeder Kindergarten- und Schulklasse sind in der Regel ein bis zwei Eltern dabei.
-            </p>
-            <p>
-              Wir nehmen klassenübergreifende Anliegen auf, bringen sie bei der Schulleitung ein und suchen gemeinsam nach Lösungen.
-              Wir unterstützen Schulleitung und Lehrpersonen bei der Weiterentwicklung der Schulhauskultur
-              und sind im Kreiselternrat Kirchenfeld-Schosshalde sowie in der Schulkommission vertreten.
-            </p>
-            <p>
-              Und wir packen an: mit dem Schlittschuhverleih, der Läusekontrolle Raus Laus, Anlässen wie dem Adventsznüni
-              und Aktionen für einen sicheren Schulweg.
-            </p>
-            <p>
-              <strong>So können alle Eltern mitmachen:</strong> bei Helfereinsätzen, an Anlässen der Elternbildung, in einer Themengruppe –
-              oder als Elternratsvertreter:in der eigenen Klasse. Die Sitzungen sind für die Elternratsvertreter:innen bestimmt.
-            </p>
-          </div>
+          <div class="prose prose-sm max-w-none text-grey-mid leading-relaxed" set:html={md(seite.wasWirTun)} />
         </section>
 
         <section>
@@ -63,11 +35,11 @@ const dokumente = [
           <div class="grid sm:grid-cols-2 gap-3">
             <div class="card">
               <p class="font-semibold text-grey-dark">Schulhäuser</p>
-              <p class="text-sm text-grey-mid mt-1">Baumgarten, Laubegg, Laubeggstrasse, Sonnenhof, Wyssloch</p>
+              <p class="text-sm text-grey-mid mt-1">{seite.schulhaeuser}</p>
             </div>
             <div class="card">
               <p class="font-semibold text-grey-dark">Kindergärten</p>
-              <p class="text-sm text-grey-mid mt-1">Egelsee 1 und 2, Merzenacker, Schöngrün, Sonnenhof, Wyssloch 1 und 2</p>
+              <p class="text-sm text-grey-mid mt-1">{seite.kindergaerten}</p>
             </div>
           </div>
           <p class="text-xs text-grey-muted mt-3">
@@ -79,82 +51,29 @@ const dokumente = [
         <section>
           <h2 class="text-xl font-bold text-grey-dark mb-4 pb-2 border-b border-grey-border">So sind wir organisiert</h2>
           <div class="space-y-4">
-            <details class="card group" open>
-              <summary class="font-semibold text-grey-dark cursor-pointer list-none flex justify-between items-center">
-                Elternratsvertreter:innen
-                <span class="text-orange group-open:rotate-180 transition-transform" aria-hidden="true">▾</span>
-              </summary>
-              <div class="prose prose-sm max-w-none text-grey-mid mt-3">
-                <p>Pro Klasse vertreten ein bis zwei Eltern ihre Klasse im Elternrat. Sie …</p>
-                <ul>
-                  <li>klären zu Beginn des Schuljahres mit der Lehrperson, wie sie zusammenarbeiten möchten,</li>
-                  <li>sorgen dafür, dass Informationen zwischen Elternrat und Klasseneltern fliessen, und nehmen klassenübergreifende Anliegen auf,</li>
-                  <li>sammeln den Elternratsbeitrag ein (per Twint),</li>
-                  <li>nehmen an den vier Sitzungen teil und wirken in Themengruppen mit,</li>
-                  <li>schauen, dass ihre Klasse auch im nächsten Schuljahr vertreten ist.</li>
-                </ul>
-                <p>
-                  <strong>Was nicht dazugehört:</strong> Konflikte einzelner Kinder lösen, Einzelinteressen vertreten oder auf Unterricht,
-                  Lerninhalte und Disziplinarisches Einfluss nehmen. Das direkte Gespräch zwischen Eltern und Lehrpersonen ersetzt der Elternrat nicht.
-                </p>
-              </div>
-            </details>
-            <details class="card group">
-              <summary class="font-semibold text-grey-dark cursor-pointer list-none flex justify-between items-center">
-                Präsidium
-                <span class="text-orange group-open:rotate-180 transition-transform" aria-hidden="true">▾</span>
-              </summary>
-              <div class="prose prose-sm max-w-none text-grey-mid mt-3">
-                <p>
-                  Das Präsidium besteht aus zwei bis fünf Personen. Es bereitet die Sitzungen vor und leitet sie,
-                  tauscht sich regelmässig mit der Schulleitung aus, unterstützt die Themengruppen, führt die Finanzen,
-                  betreut E-Mail und Website und vertritt den Elternrat im Kreiselternrat.
-                </p>
-                <p>
-                  <strong>Wir suchen Verstärkung!</strong> Viele Aufgaben lassen sich gut aufteilen –
-                  schon ein kleiner Beitrag entlastet. Melde dich, wenn du Lust hast.
-                </p>
-              </div>
-            </details>
-            <details class="card group">
-              <summary class="font-semibold text-grey-dark cursor-pointer list-none flex justify-between items-center">
-                Themengruppen
-                <span class="text-orange group-open:rotate-180 transition-transform" aria-hidden="true">▾</span>
-              </summary>
-              <div class="prose prose-sm max-w-none text-grey-mid mt-3">
-                <p>
-                  In den Themengruppen setzen wir Projekte um: Schlittschuhverleih, Events, Elternbildung, Raus Laus und Sicherheit.
-                  Sie stehen allen Eltern offen. <a href="/themen">Zu den Themengruppen</a>
-                </p>
-              </div>
-            </details>
+            {seite.organisation.map(o => (
+              <details class="card group" open={o.offen}>
+                <summary class="font-semibold text-grey-dark cursor-pointer list-none flex justify-between items-center">
+                  {o.titel}
+                  <span class="text-orange group-open:rotate-180 transition-transform" aria-hidden="true">▾</span>
+                </summary>
+                <div class="prose prose-sm max-w-none text-grey-mid mt-3" set:html={md(o.text)} />
+              </details>
+            ))}
           </div>
         </section>
 
         <section>
           <h2 class="text-xl font-bold text-grey-dark mb-4 pb-2 border-b border-grey-border">Der Elternratsbeitrag</h2>
-          <div class="prose prose-sm max-w-none text-grey-mid leading-relaxed">
-            <p>
-              Der Elternrat ist unabhängig und erhält kein Geld aus dem Schulbudget. Damit wir trotzdem Projekte umsetzen können,
-              bitten wir die Eltern um einen freiwilligen Beitrag – den Elternratsbeitrag (früher «Elternratsfranken»).
-            </p>
-            <p>
-              Wir sammeln ihn einmal im Jahr am Elternabend, bequem per Twint über einen QR-Code. Verpasst? Kein Problem – du kannst ihn
-              jederzeit nachträglich überweisen.
-            </p>
-            <p>
-              Mit dem Geld unterstützen wir Projekte, die möglichst vielen Kindern und Eltern zugutekommen, nachhaltig wirken
-              und zu einem guten Schulklima beitragen. Nicht finanziert werden Wünsche einzelner Klassen oder Aufgaben, für die die Schule zuständig ist.
-            </p>
-          </div>
+          <div class="prose prose-sm max-w-none text-grey-mid leading-relaxed" set:html={md(seite.beitrag)} />
         </section>
 
         <section>
           <h2 class="text-xl font-bold text-grey-dark mb-4 pb-2 border-b border-grey-border">Dokumente</h2>
           <ul class="space-y-2">
-            {dokumente.map(d => (
+            {seite.dokumente.map(d => (
               <li>
-                <a href={d.href} target="_blank" rel="noopener" class="flex items-center gap-3 p-3 rounded-lg border border-grey-border hover:border-orange transition-colors group">
+                <a href={d.datei} target="_blank" rel="noopener" class="flex items-center gap-3 p-3 rounded-lg border border-grey-border hover:border-orange transition-colors group">
                   <span class="badge bg-grey-light text-grey-mid">PDF</span>
                   <span class="text-sm text-grey-dark group-hover:text-orange-dark">{d.label}</span>
                 </a>
@@ -169,14 +88,14 @@ const dokumente = [
         <div class="card">
           <h3 class="font-bold text-grey-dark mb-4">Präsidium</h3>
           <div class="space-y-4">
-            {praesidium.map(p => (
+            {seite.praesidium.map(p => (
               <div class="flex items-center gap-3">
                 <div class="h-10 w-10 rounded-full bg-orange-light flex items-center justify-center text-orange-dark font-bold text-sm flex-shrink-0" aria-hidden="true">
                   {p.name.split(' ').map(n => n[0]).join('')}
                 </div>
                 <div>
                   <p class="font-semibold text-sm text-grey-dark">{p.name}</p>
-                  <p class="text-xs text-grey-muted">{p.rolle}</p>
+                  {p.rolle && <p class="text-xs text-grey-muted">{p.rolle}</p>}
                 </div>
               </div>
             ))}
@@ -188,22 +107,22 @@ const dokumente = [
           <ul class="space-y-3 text-sm text-grey-mid">
             <li>
               <span class="font-semibold text-grey-dark block">E-Mail</span>
-              <a href={`mailto:${KONTAKT_EMAIL}`} class="text-orange-dark hover:text-orange-darker break-all">{KONTAKT_EMAIL}</a>
+              <a href={`mailto:${KONTAKT.email}`} class="text-orange-dark hover:text-orange-darker break-all">{KONTAKT.email}</a>
             </li>
             <li>
               <span class="font-semibold text-grey-dark block">Postadresse</span>
-              Elternrat Laubegg<br/>Schosshaldenstrasse 37<br/>3006 Bern
+              <span set:html={adresse} />
             </li>
             <li>
               <span class="font-semibold text-grey-dark block">Konto</span>
-              Elternrat Laubegg Bern<br/>IBAN CH20 0079 0042 9769 3540 6
+              {KONTAKT.kontoInhaber}<br/>IBAN {KONTAKT.iban}
             </li>
           </ul>
         </div>
 
         <div class="card bg-grey-bg">
           <h3 class="font-bold text-grey-dark mb-2">Sitzungen</h3>
-          <p class="text-sm text-grey-mid">Für die Elternratsvertreter:innen: viermal pro Schuljahr, jeweils Montag um 19:30 Uhr in der Aula des Schulhauses Laubegg.</p>
+          <p class="text-sm text-grey-mid">{KONTAKT.sitzungenInfo}</p>
           <a href="/sitzungen" class="text-sm font-semibold text-orange-dark hover:text-orange-darker mt-3 inline-block">Daten und Protokolle →</a>
         </div>
       </aside>

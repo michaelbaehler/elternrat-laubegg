@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ThemaKopf from '../../components/ThemaKopf.astro';
+import ThemaIntro from '../../components/ThemaIntro.astro';
 import { KONTAKT_EMAIL } from '../../site.config';
 
 const anlaesse = [
@@ -29,18 +30,11 @@ const anlaesse = [
 
 <Layout title="Events" description="Frühlingstreffen, Adventsznüni und weitere Anlässe des Elternrats Laubegg.">
 
-  <ThemaKopf
-    titel="Events"
-    untertitel="Anlässe, die Eltern, Kinder und Schule zusammenbringen."
-    img="/images/themen/events.webp"
-  />
+  <ThemaKopf slug="events" />
 
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
     <div class="prose prose-sm max-w-none text-grey-mid mb-10">
-      <p class="text-base text-grey-dark">
-        Die Themengruppe Events organisiert und unterstützt Anlässe an der Schule Laubegg.
-        Ein fester Wert im Kalender ist das Frühlingstreffen – daneben packen wir gerne bei weiteren Ideen mit an.
-      </p>
+      <ThemaIntro slug="events" />
     </div>
 
     <div class="grid sm:grid-cols-2 gap-5">

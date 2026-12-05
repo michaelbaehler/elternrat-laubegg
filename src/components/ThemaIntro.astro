@@ -1,0 +1,8 @@
+---
+// Einleitung einer Themenseite (Text aus src/content/themen/<slug>.md).
+import { getThema } from '../lib/themen';
+import { md } from '../lib/md';
+interface Props { slug: string }
+const t = await getThema(Astro.props.slug);
+---
+<div class="text-base text-grey-dark [&_p]:mb-4 [&_a]:text-orange-dark [&_a]:underline" set:html={md(t.body)} />

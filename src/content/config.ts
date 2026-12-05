@@ -76,7 +76,42 @@ const sitzungen = defineCollection({
   }),
 });
 
+// Statische Seiten mit Texten, die im CMS bearbeitet werden (Datei pro Seite, Schema je nach Seite).
+const link = z.object({ titel: z.string(), text: z.string(), href: z.string(), link: z.string() });
+const seiten = defineCollection({
+  type: 'data',
+  schema: z.object({
+    // Startseite
+    heroEyebrow: optText, heroTitel: optText, heroText: optText,
+    themenTitel: optText, themenUntertitel: optText,
+    mitmachenTitel: optText, mitmachenUntertitel: optText, mitmachen: z.array(link).default([]),
+    sitzungenTitel: optText, sitzungenText: optText,
+    // Sitzungen / Themen
+    intro: optText, passwortHinweis: optText, anliegenTitel: optText, anliegenText: optText,
+    // Über uns
+    wasWirTun: optText, schulhaeuser: optText, kindergaerten: optText, beitrag: optText,
+    organisation: z.array(z.object({ titel: z.string(), text: z.string(), offen: z.boolean().default(false) })).default([]),
+    dokumente: z.array(z.object({ label: z.string(), datei: z.string() })).default([]),
+    praesidium: z.array(z.object({ name: z.string(), rolle: optText })).default([]),
+  }),
+});
+
+// Themengruppen: Kachel-Daten, Seitenkopf und Einleitung (Text unter dem Frontmatter, Markdown).
+const themen = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title:       z.string(),
+    reihenfolge: z.number().default(99),
+    kurz:        z.string(),   // Kachel-Text
+    badge:       optText,      // z. B. «Oktober bis März»
+    untertitel:  z.string(),   // unter dem Titel auf der Themenseite
+    bild:        z.string(),   // 20:11
+  }),
+});
+
 export const collections = {
+  seiten,
+  themen,
   helfereinsaetze,
   termine,
   sitzungen,

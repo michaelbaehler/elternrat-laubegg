@@ -114,3 +114,122 @@ collections:
       - { label: "Protokoll", name: "protokollUrl", widget: "file", required: false, hint: "PDF hochladen, bereits hochgeladene Datei wählen oder Link einfügen (z. B. Google Doc)" }
       - { label: "Präsentation (PDF)", name: "praesentationUrl", widget: "file", required: false }
       - { label: "Protokoll mit Passwort geschützt", name: "passwort", widget: "boolean", default: false }
+
+  # ─── Seiten & Texte ───────────────────────────────────────────────────────
+  # Je eine Datei pro Seite in src/content/seiten/*.json. Texte mit «Text mit Formatierung» können
+  # Fettdruck, Listen und Links enthalten. Die Struktur der Seiten (Layout, Bilder, Termin-Kacheln) bleibt fix.
+  - name: "seiten"
+    label: "Seiten & Texte"
+    description: "Texte der Hauptseiten bearbeiten. Termine, Helfereinsätze und Sitzungen pflegst du in den eigenen Bereichen."
+    format: json
+    files:
+      - name: "startseite"
+        label: "Startseite"
+        file: "src/content/seiten/startseite.json"
+        fields:
+          - { label: "Kleiner Titel über der Hauptzeile", name: "heroEyebrow", widget: "string" }
+          - { label: "Hauptzeile", name: "heroTitel", widget: "string" }
+          - { label: "Text unter der Hauptzeile", name: "heroText", widget: "text" }
+          - { label: "Themen: Überschrift", name: "themenTitel", widget: "string" }
+          - { label: "Themen: Untertitel", name: "themenUntertitel", widget: "string" }
+          - { label: "Mitmachen: Überschrift", name: "mitmachenTitel", widget: "string" }
+          - { label: "Mitmachen: Untertitel", name: "mitmachenUntertitel", widget: "string" }
+          - label: "Mitmachen: Kacheln"
+            name: "mitmachen"
+            widget: "list"
+            summary: "{{fields.titel}}"
+            hint: "Vier Kacheln passen am besten nebeneinander."
+            fields:
+              - { label: "Titel", name: "titel", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+              - { label: "Link-Ziel", name: "href", widget: "string", hint: "Seite der Website, z. B. /helfereinsaetze, oder ein vollständiger Link." }
+              - { label: "Link-Text", name: "link", widget: "string", hint: "z. B. «Zu den Helfereinsätzen» (der Pfeil kommt automatisch)." }
+          - { label: "Sitzungen: Überschrift", name: "sitzungenTitel", widget: "string" }
+          - { label: "Sitzungen: Text", name: "sitzungenText", widget: "text" }
+
+      - name: "ueber-uns"
+        label: "Über uns"
+        file: "src/content/seiten/ueber-uns.json"
+        fields:
+          - { label: "Untertitel", name: "intro", widget: "string" }
+          - { label: "Was wir tun", name: "wasWirTun", widget: "markdown", buttons: ["bold", "italic", "link", "bulleted-list", "numbered-list"], editor_components: [] }
+          - { label: "Schulhäuser (Aufzählung)", name: "schulhaeuser", widget: "string" }
+          - { label: "Kindergärten (Aufzählung)", name: "kindergaerten", widget: "string" }
+          - label: "So sind wir organisiert (Aufklappboxen)"
+            name: "organisation"
+            widget: "list"
+            summary: "{{fields.titel}}"
+            fields:
+              - { label: "Titel", name: "titel", widget: "string" }
+              - { label: "Text", name: "text", widget: "markdown", buttons: ["bold", "italic", "link", "bulleted-list", "numbered-list"], editor_components: [] }
+              - { label: "Beim Öffnen der Seite aufgeklappt", name: "offen", widget: "boolean", default: false }
+          - { label: "Der Elternratsbeitrag", name: "beitrag", widget: "markdown", buttons: ["bold", "italic", "link", "bulleted-list", "numbered-list"], editor_components: [] }
+          - label: "Dokumente (PDF)"
+            name: "dokumente"
+            widget: "list"
+            summary: "{{fields.label}}"
+            fields:
+              - { label: "Bezeichnung", name: "label", widget: "string" }
+              - { label: "Datei", name: "datei", widget: "file", hint: "PDF hochladen oder bereits hochgeladene Datei wählen." }
+          - label: "Präsidium"
+            name: "praesidium"
+            widget: "list"
+            summary: "{{fields.name}} · {{fields.rolle}}"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Rolle", name: "rolle", widget: "string", required: false }
+
+      - name: "themen-uebersicht"
+        label: "Themen (Übersichtsseite)"
+        file: "src/content/seiten/themen.json"
+        fields:
+          - { label: "Einleitung", name: "intro", widget: "text" }
+          - { label: "Hinweiskachel: Titel", name: "anliegenTitel", widget: "string" }
+          - { label: "Hinweiskachel: Text", name: "anliegenText", widget: "text" }
+
+      - name: "sitzungen"
+        label: "Sitzungen (Einleitung)"
+        file: "src/content/seiten/sitzungen.json"
+        fields:
+          - { label: "Einleitung", name: "intro", widget: "text" }
+          - { label: "Passwort-Hinweis", name: "passwortHinweis", widget: "string", hint: "Erscheint nur, solange mindestens ein Protokoll als «mit Passwort geschützt» markiert ist." }
+
+  # ─── Themengruppen ────────────────────────────────────────────────────────
+  # Kachel, Seitenkopf und Einleitung. Neue Themengruppen brauchen zusätzlich eine eigene Seite (über Claude).
+  - name: "themen"
+    label: "Themengruppen"
+    label_singular: "Themengruppe"
+    description: "Texte und Bild der fünf Themengruppen. Die Reihenfolge steuert die Anzeige auf Startseite und Themenübersicht."
+    folder: "src/content/themen"
+    summary: "{{reihenfolge}} · {{title}}"
+    sortable_fields: ["reihenfolge", "title"]
+    create: false
+    delete: false
+    extension: "md"
+    media_folder: "/public/images/themen"
+    public_folder: "/images/themen"
+    fields:
+      - { label: "Name", name: "title", widget: "string" }
+      - { label: "Reihenfolge", name: "reihenfolge", widget: "number", value_type: "int", min: 1 }
+      - { label: "Kurztext (Kachel)", name: "kurz", widget: "string" }
+      - { label: "Hinweis auf der Kachel (z. B. «Oktober bis März»)", name: "badge", widget: "string", required: false }
+      - { label: "Untertitel auf der Themenseite", name: "untertitel", widget: "string" }
+      - { label: "Bild (Format 20:11, z. B. 1536×845)", name: "bild", widget: "image", hint: "Neues Bild hochladen oder das bestehende behalten." }
+      - { label: "Einleitung", name: "body", widget: "markdown", buttons: ["bold", "italic", "link"], editor_components: [], hint: "Erster Absatz auf der Themenseite." }
+
+  # ─── Kontakt & Einstellungen ──────────────────────────────────────────────
+  - name: "einstellungen"
+    label: "Kontakt & Einstellungen"
+    description: "Kontaktdaten erscheinen im Fussbereich, auf «Über uns» und bei den Mailto-Links der Website."
+    format: json
+    files:
+      - name: "kontakt"
+        label: "Kontakt"
+        file: "src/data/kontakt.json"
+        fields:
+          - { label: "E-Mail", name: "email", widget: "string" }
+          - { label: "Postadresse", name: "adresse", widget: "text", hint: "Erste Zeile = Name (nur auf «Über uns»), danach Strasse und Ort. Im Fussbereich erscheint ohne die erste Zeile." }
+          - { label: "Konto: Inhaber", name: "kontoInhaber", widget: "string" }
+          - { label: "Konto: IBAN", name: "iban", widget: "string" }
+          - { label: "Sitzungen, Kurzform (Fussbereich)", name: "sitzungenKurz", widget: "string" }
+          - { label: "Sitzungen, Info (Über uns)", name: "sitzungenInfo", widget: "text" }

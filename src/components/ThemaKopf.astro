@@ -1,10 +1,8 @@
 ---
-interface Props {
-  titel: string;
-  untertitel: string;
-  img: string;
-}
-const { titel, untertitel, img } = Astro.props;
+// Kopf einer Themenseite: Titel, Untertitel und Bild kommen aus src/content/themen/<slug>.md.
+import { getThema } from '../lib/themen';
+interface Props { slug: string }
+const { titel, untertitel, bild } = await getThema(Astro.props.slug).then(t => ({ titel: t.data.title, untertitel: t.data.untertitel, bild: t.data.bild }));
 ---
 
 <div class="bg-orange-lighter border-b border-grey-border">
@@ -15,7 +13,7 @@ const { titel, untertitel, img } = Astro.props;
       <p class="text-grey-mid mt-2">{untertitel}</p>
     </div>
     <div class="md:col-span-3 order-1 md:order-2">
-      <img src={img} alt="" class="w-full rounded-2xl" aria-hidden="true" />
+      <img src={bild} alt="" class="w-full rounded-2xl" aria-hidden="true" />
     </div>
   </div>
 </div>

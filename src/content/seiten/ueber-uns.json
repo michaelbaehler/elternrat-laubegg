@@ -1,0 +1,35 @@
+{
+  "intro": "Eltern für Eltern – und für eine Schule, in der sich alle wohlfühlen.",
+  "wasWirTun": "Der Elternrat Laubegg (ERL) verbindet die Eltern der Schule Laubegg untereinander und mit der Schule. Aus jeder Kindergarten- und Schulklasse sind in der Regel ein bis zwei Eltern dabei.\n\nWir nehmen klassenübergreifende Anliegen auf, bringen sie bei der Schulleitung ein und suchen gemeinsam nach Lösungen. Wir unterstützen Schulleitung und Lehrpersonen bei der Weiterentwicklung der Schulhauskultur und sind im Kreiselternrat Kirchenfeld-Schosshalde sowie in der Schulkommission vertreten.\n\nUnd wir packen an: mit dem Schlittschuhverleih, der Läusekontrolle Raus Laus, Anlässen wie dem Adventsznüni und Aktionen für einen sicheren Schulweg.\n\n**So können alle Eltern mitmachen:** bei Helfereinsätzen, an Anlässen der Elternbildung, in einer Themengruppe – oder als Elternratsvertreter:in der eigenen Klasse. Die Sitzungen sind für die Elternratsvertreter:innen bestimmt.",
+  "schulhaeuser": "Baumgarten, Laubegg, Laubeggstrasse, Sonnenhof, Wyssloch",
+  "kindergaerten": "Egelsee 1 und 2, Merzenacker, Schöngrün, Sonnenhof, Wyssloch 1 und 2",
+  "organisation": [
+    {
+      "titel": "Elternratsvertreter:innen",
+      "offen": true,
+      "text": "Pro Klasse vertreten ein bis zwei Eltern ihre Klasse im Elternrat. Sie …\n\n- klären zu Beginn des Schuljahres mit der Lehrperson, wie sie zusammenarbeiten möchten,\n- sorgen dafür, dass Informationen zwischen Elternrat und Klasseneltern fliessen, und nehmen klassenübergreifende Anliegen auf,\n- sammeln den Elternratsbeitrag ein (per Twint),\n- nehmen an den vier Sitzungen teil und wirken in Themengruppen mit,\n- schauen, dass ihre Klasse auch im nächsten Schuljahr vertreten ist.\n\n**Was nicht dazugehört:** Konflikte einzelner Kinder lösen, Einzelinteressen vertreten oder auf Unterricht, Lerninhalte und Disziplinarisches Einfluss nehmen. Das direkte Gespräch zwischen Eltern und Lehrpersonen ersetzt der Elternrat nicht."
+    },
+    {
+      "titel": "Präsidium",
+      "offen": false,
+      "text": "Das Präsidium besteht aus zwei bis fünf Personen. Es bereitet die Sitzungen vor und leitet sie, tauscht sich regelmässig mit der Schulleitung aus, unterstützt die Themengruppen, führt die Finanzen, betreut E-Mail und Website und vertritt den Elternrat im Kreiselternrat.\n\n**Wir suchen Verstärkung!** Viele Aufgaben lassen sich gut aufteilen – schon ein kleiner Beitrag entlastet. Melde dich, wenn du Lust hast."
+    },
+    {
+      "titel": "Themengruppen",
+      "offen": false,
+      "text": "In den Themengruppen setzen wir Projekte um: Schlittschuhverleih, Events, Elternbildung, Raus Laus und Sicherheit. Sie stehen allen Eltern offen. [Zu den Themengruppen](/themen)"
+    }
+  ],
+  "beitrag": "Der Elternrat ist unabhängig und erhält kein Geld aus dem Schulbudget. Damit wir trotzdem Projekte umsetzen können, bitten wir die Eltern um einen freiwilligen Beitrag – den Elternratsbeitrag (früher «Elternratsfranken»).\n\nWir sammeln ihn einmal im Jahr am Elternabend, bequem per Twint über einen QR-Code. Verpasst? Kein Problem – du kannst ihn jederzeit nachträglich überweisen.\n\nMit dem Geld unterstützen wir Projekte, die möglichst vielen Kindern und Eltern zugutekommen, nachhaltig wirken und zu einem guten Schulklima beitragen. Nicht finanziert werden Wünsche einzelner Klassen oder Aufgaben, für die die Schule zuständig ist.",
+  "dokumente": [
+    { "label": "Präsentation des Elternrats an den Elternabenden 2025/2026", "datei": "/uploads/praesentation-elternabende-2025-26.pdf" },
+    { "label": "Aufgaben der Elternratsvertretung", "datei": "/uploads/aufgaben-elternratsvertretung.pdf" },
+    { "label": "Aufgaben des Präsidiums 2025/2026", "datei": "/uploads/aufgaben-praesidium-2025-26.pdf" },
+    { "label": "Organisation Schulstandort Laubegg", "datei": "/uploads/organisation-schulstandort-laubegg.pdf" },
+    { "label": "Der Elternrat Laubegg im Kreiselternrat Kirchenfeld-Schosshalde", "datei": "/uploads/einbettung-kreiselternrat.pdf" }
+  ],
+  "praesidium": [
+    { "name": "Jennifer Donath", "rolle": "Finanzen" },
+    { "name": "Michael Bähler", "rolle": "Kommunikation" }
+  ]
+}

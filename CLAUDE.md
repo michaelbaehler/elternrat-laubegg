@@ -15,6 +15,12 @@ Zwei Wege:
 
 Netlify Identity / Git Gateway wird **nicht** genutzt.
 
+**Seiten & Texte im CMS:** Neben den Terminen sind auch die Texte der Hauptseiten im CMS bearbeitbar (Bereiche «Seiten & Texte», «Themengruppen», «Kontakt & Einstellungen» in `public/admin/config.yml`). Layout, Bilder und Termin-Kacheln bleiben im Code.
+- `src/content/seiten/{startseite,ueber-uns,themen,sitzungen}.json`: Collection `seiten` (Schema in `src/content/config.ts`), Zugriff über `getSeite(name)` aus `src/lib/seiten.ts`. Markdown-Felder (Über uns) rendert `md()` aus `src/lib/md.ts` (externe Links öffnen im neuen Tab).
+- `src/content/themen/<slug>.md`: Collection `themen` (Kachel, Untertitel, Bild, Reihenfolge; Einleitung = Text unter dem Frontmatter). `src/lib/themen.ts` liefert `getThemen()`/`getThema()`; `ThemaKopf` und `ThemaIntro` holen sich ihre Texte per `slug`. Eine **neue** Themengruppe braucht zusätzlich `src/pages/themen/<slug>.astro` (im CMS deshalb weder anlegen noch löschen). Der Rest der Themenseiten (Termine Schlittschuh/Raus Laus, FAQ, Anlässe, Aktionen, Kontaktpersonen) steht noch fest im Code.
+- `src/data/kontakt.json`: E-Mail, Adresse, Konto, Sitzungs-Kurztexte; `src/site.config.ts` exportiert daraus `KONTAKT`/`KONTAKT_EMAIL`.
+- Die Dateien sind JSON (Decap `format: json`), damit keine YAML-Datums-/Zahlenfallen entstehen.
+
 Datumsfelder werden in `src/content/config.ts` über `isoDate` normalisiert, weil das CMS Daten teils ohne Anführungszeichen speichert (YAML liest sie dann als Date). Dasselbe gilt für Uhrzeiten (`optTime`): Speichert das CMS `19:30` ohne Anführungszeichen, liest YAML eine Zahl und der Build bricht ab; das Schema macht daraus «19:30 Uhr».
 
 ## Content Collections (`src/content/`)
